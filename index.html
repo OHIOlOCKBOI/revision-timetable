@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free revision timetable maker that fits around your week</title>
+<meta name="description" content="Add your subjects, school hours and clubs. Get a weekly GCSE or A level revision timetable that fits around them. Free, no sign-up. Print it or add it to your calendar.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header><a href="https://weekshape-home.vercel.app/">Weekshape</a></header>
+</div>
+<main>
+<div class="wrap">
+<div class="intro">
+ <h1>A revision timetable that fits around your week</h1>
+ <p>Slide your school, clubs and work into place. Your revision moves to fit the gaps, with more time for the subjects you find hard. Free, with no account.</p>
+</div>
+
+</div>
+<section class="planner" aria-label="Your timetable">
+ <div class="wrap">
+ <div class="weeks" id="weeks" role="group" aria-label="Choose a week"></div>
+ <div class="status"><b id="total" aria-live="polite"></b><span id="split"></span></div>
+ <p class="note" id="own" hidden>This week has its own plan. <button type="button" class="text" id="useNormal">Use my normal week</button></p>
+ <p class="note" id="warn" hidden></p>
+ </div>
+ <div class="scroller" id="scroller" tabindex="-1">
+  <div class="board">
+   <div class="corner"></div><div class="axis" id="axis"></div>
+   <div class="dates" id="dates"></div>
+   <div class="lane" id="lane"><div class="now" id="now" hidden></div><div class="draft" id="draft" hidden></div><div class="bubble" id="bubble" hidden></div></div>
+  </div>
+ </div>
+ <div class="wrap">
+ <p class="hint" id="how"></p>
+ <div class="actions">
+  <button type="button" class="text" id="add">Add to my week</button>
+  <button type="button" class="text" id="only">Change this week only</button>
+  <button type="button" class="text" id="refill" hidden>Fit my revision again</button>
+ </div>
+ </div>
+</section>
+
+<div class="wrap">
+<div class="below">
+<form id="form" autocomplete="off">
+ <h3 id="subjectsTitle">Subjects</h3>
+ <div class="group" role="group" aria-labelledby="subjectsTitle">
+  <div id="subjects"></div>
+  <button type="button" class="text row" id="addSubject">Add a subject</button>
+ </div>
+ <h3 id="timesTitle">Revision time</h3>
+ <div class="group" role="group" aria-labelledby="timesTitle">
+  <div class="row"><label for="count">Sessions a week</label><input type="number" id="count" min="1" max="40" inputmode="numeric"></div>
+  <div class="row"><label for="length">Session length</label><select id="length"><option value="25">25 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option></select></div>
+  <div class="row"><label for="weekdayFrom">Weekdays from</label><input type="time" id="weekdayFrom" step="300"></div>
+  <div class="row"><label for="weekendFrom">Weekends from</label><input type="time" id="weekendFrom" step="300"></div>
+  <div class="row"><label for="until">Finish by</label><input type="time" id="until" step="300"></div>
+  <div class="row"><label for="exam">First exam</label><input type="date" id="exam"></div>
+  <div class="row tall"><span id="restLabel">Days off</span><div class="days" id="rest" role="group" aria-labelledby="restLabel"></div></div>
+ </div>
+ <button type="button" class="text quiet" id="reset">Start again</button>
+</form>
+
+<section class="tasks" aria-labelledby="tasksTitle">
+ <div class="status"><h2 id="tasksTitle">What to do</h2><span id="done" aria-live="polite"></span></div>
+ <div class="progress"><i id="progress"></i></div>
+ <ul id="tasks"></ul>
+ <form id="newTask"><input type="text" id="taskText" maxlength="120" placeholder="Add a task" aria-label="New task"><button class="text">Add</button></form>
+ <div class="actions screen">
+  <button type="button" class="btn" id="print">Print or save as PDF</button>
+  <button type="button" class="text" id="ics">Add to my calendar</button>
+ </div>
+ <p class="hint">Your timetable and tasks are saved in this browser only.</p>
+</section>
+</div>
+<p class="printonly foot">Made with the free revision timetable maker by Weekshape: weekshape-home.vercel.app/revision-timetable</p>
+</div>
+</main>
+
+<dialog id="edit" aria-labelledby="editTitle"><form method="dialog" id="editForm">
+ <div class="bar-top"><button type="button" class="text" id="editCancel">Cancel</button><h3 id="editTitle"></h3><button class="text strong">Done</button></div>
+ <div class="group">
+  <div class="row"><label for="kind">Type</label><select id="kind"></select></div>
+  <div class="row" id="nameRow"><label for="name">Name</label><input type="text" id="name" maxlength="40" placeholder="School, club, job"></div>
+  <div class="row"><label for="start">Starts</label><input type="time" id="start" step="300" required></div>
+  <div class="row"><label for="end">Ends</label><input type="time" id="end" step="300" required></div>
+  <div class="row tall"><span id="daysLabel">Days</span><div class="days" id="editDays" role="group" aria-labelledby="daysLabel"></div></div>
+  <label class="row" id="linkRow">Slide all days together<input type="checkbox" class="switch" id="linked"></label>
+ </div>
+ <p class="err" id="timeErr" hidden>The end must be after the start.</p>
+ <button type="button" class="text danger" id="editRemove">Remove</button>
+</form></dialog>
+
+<div class="wrap"><footer><a href="https://github.com/OHIOlOCKBOI/revision-timetable">Source code</a><a href="https://weekshape-home.vercel.app/">Made by Weekshape</a></footer></div>
+
+<script src="planner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
